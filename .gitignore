@@ -1,0 +1,22 @@
+# Ignore everything in root by default
+/*
+
+# Exceptions to keep the base game code, configs, and policies
+!/src/
+!/configs/
+!/policies/
+!/evaluate_scenarios.py
+!/debug_ring_stuck.py
+!/scenario_4.layout
+!/.gitignore
+
+# Python/Environment cache and local outputs
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.DS_Store
+.idea/
+.vscode/
+outputs/
