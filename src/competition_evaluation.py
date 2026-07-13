@@ -413,6 +413,7 @@ def evaluate_competition(
     *,
     config_path: str | Path | None = None,
     base_dir: str | Path | None = None,
+    scenario_id: int | None = None,
 ) -> dict[str, Any]:
     """Execute the configured official competition and write its CSV reports."""
     original_config = copy.deepcopy(config)
@@ -432,6 +433,11 @@ def evaluate_competition(
 
     attempts: list[dict[str, Any]] = []
     enabled_scenarios = [scenario for scenario in normalized["scenarios"] if scenario.get("enabled", True)]
+    if scenario_id is not None:
+        enabled_scenarios = [s for s in enabled_scenarios if s.get("id") == scenario_id]
+        if not enabled_scenarios:
+            raise ValueError(f"No enabled scenario found with ID {scenario_id}")
+
     try:
         for submission in normalized["submissions"]:
             for scenario in enabled_scenarios:

@@ -28,6 +28,12 @@ def main() -> None:
         default=10,
         help="Frames per second when --render is enabled (default: 10).",
     )
+    parser.add_argument(
+        "--scenario",
+        type=int,
+        default=None,
+        help="Run only the specified scenario ID.",
+    )
     args = parser.parse_args()
 
     config_path = Path(args.config)
@@ -36,7 +42,7 @@ def main() -> None:
         rendering = dict(config.get("rendering", {}) or {})
         rendering.update({"mode": "window", "fps": args.render_fps})
         config["rendering"] = rendering
-    result = evaluate_competition(config, config_path=config_path)
+    result = evaluate_competition(config, config_path=config_path, scenario_id=args.scenario)
     print(format_final_score_report(result["score_reports"]))
     print(json.dumps(result, indent=2))
 
