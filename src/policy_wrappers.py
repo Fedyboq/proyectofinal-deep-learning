@@ -36,7 +36,19 @@ class StudentAgentAdapter(Agent):
         if hasattr(self, "student_agent") and hasattr(self.student_agent, "reset"):
             self.student_agent.reset()
 
+    def set_agent_index(self, agent_index):
+        super().set_agent_index(agent_index)
+        if hasattr(self.student_agent, "set_agent_index"):
+            self.student_agent.set_agent_index(agent_index)
+
+    def set_mdp(self, mdp):
+        super().set_mdp(mdp)
+        if hasattr(self.student_agent, "set_mdp"):
+            self.student_agent.set_mdp(mdp)
+
     def action(self, state):
+        if hasattr(self.student_agent, "set_state"):
+            self.student_agent.set_state(state)
         obs = self.obs_builder(state, self.agent_index)
         raw_action = self.student_agent.act(obs)
         action_index = coerce_action_index(raw_action)
