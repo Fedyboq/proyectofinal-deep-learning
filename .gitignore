@@ -1,10 +1,11 @@
 # Ignore everything in root by default
 /*
 
-# Exceptions to keep the base game code, configs, and policies
+# Exceptions to keep the base game code, configs, policies, and tests
 !/src/
 !/configs/
 !/policies/
+!/tests/
 !/evaluate_scenarios.py
 !/debug_ring_stuck.py
 !/scenario_4.layout
